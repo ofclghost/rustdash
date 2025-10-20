@@ -1,0 +1,15 @@
+[Unit]
+Description=Rust Dedicated Server
+After=network.target
+
+[Service]
+User=rustdash
+WorkingDirectory=/opt/rustserver
+# Update before start
+ExecStartPre=/bin/bash -c '/usr/games/steamcmd +force_install_dir /opt/rustserver +login anonymous +app_update 258550 validate +quit'
+ExecStart=/opt/rustserver/RustDedicated -batchmode -nographics -server.port 28015 -rcon.port 28016 -rcon.password "${RCON_PASSWORD:-changeme}" -server.maxplayers 50 -server.identity "my_server_identity" -server.hostname "My Rust Server"
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
